@@ -1,0 +1,21 @@
+{
+  "format_version": "1.14.0",
+  "sound_definitions": {
+    "mob.zombie.say": {
+      "category": "hostile",
+      "sounds": [{ "name": "sounds/mob/zombie/say1" }]
+    },
+    "mob.creeper.say": {
+      "category": "hostile",
+      "sounds": [{ "name": "sounds/mob/creeper/say1" }]
+    },
+    "random.orb": {
+      "category": "player",
+      "sounds": [{ "name": "sounds/random/orb" }]
+    },
+    "block.stone.break": {
+      "category": "block",
+      "sounds": [{ "name": "sounds/dig/stone1" }]
+    }
+  }
+}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MC Voice Studio</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="app">
+  <!-- 상단 바 -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🎙</span>
+      <span class="title">MC Voice Studio</span>
+    </div>
+
+    <div class="search-wrap">
+      <input id="search" type="search" placeholder="효과음 검색 (id 또는 설명)" autocomplete="off" />
+    </div>
+
+    <div class="progress-wrap" title="전체 진행률">
+      <div class="progress-ring">
+        <svg viewBox="0 0 36 36">
+          <path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+          <path id="ring-fg" class="ring-fg" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+        </svg>
+        <span id="ring-text">0%</span>
+      </div>
+      <div class="progress-meta">
+        <div><strong id="count-done">0</strong> / <span id="count-total">0</span></div>
+        <div class="muted">완료</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 본문 -->
+  <main class="layout">
+    <!-- 좌측 사이드바 -->
+    <aside class="sidebar">
+      <div class="side-section">
+        <h3>카테고리</h3>
+        <ul id="category-list" class="category-list"></ul>
+      </div>
+
+      <div class="side-section">
+        <h3>필터</h3>
+        <label class="checkbox">
+          <input id="only-missing" type="checkbox" />
+          <span>미등록만 보기</span>
+        </label>
+      </div>
+
+      <div class="side-section">
+        <h3>데이터 소스</h3>
+        <label class="file-btn">
+          <input id="load-definitions" type="file" accept=".json,application/json" hidden />
+          <span>sound_definitions.json 불러오기</span>
+        </label>
+        <label class="file-btn">
+          <input id="load-vanilla-dir" type="file" webkitdirectory directory hidden />
+          <span>vanilla 리소스팩 폴더 선택</span>
+        </label>
+        <p class="hint" id="data-source-hint">현재: 샘플 데이터</p>
+      </div>
+    </aside>
+
+    <!-- 중앙 목록 -->
+    <section class="list-pane">
+      <div class="list-header">
+        <span id="list-title">효과음</span>
+        <span class="muted" id="list-count">0개</span>
+      </div>
+      <ul id="sound-list" class="sound-list"></ul>
+    </section>
+
+    <!-- 우측 상세 -->
+    <aside class="detail-pane" id="detail-pane">
+      <div class="empty-detail" id="empty-detail">
+        <p>왼쪽에서 효과음을 선택하세요</p>
+      </div>
+      <div class="detail-content" id="detail-content" hidden>
+        <h2 id="detail-id"></h2>
+        <p class="muted" id="detail-category"></p>
+        <p id="detail-description"></p>
+
+        <div class="detail-block">
+          <h4>원본 파일</h4>
+          <code id="detail-original-path"></code>
+          <div class="player-row">
+            <button id="play-original" class="btn">▶ 원본 재생</button>
+            <audio id="original-audio" controls hidden></audio>
+          </div>
+          <p class="hint" id="original-hint"></p>
+        </div>
+
+        <div class="detail-block">
+          <h4>내 더빙</h4>
+          <div class="player-row">
+            <button id="play-dub" class="btn" disabled>▶ 내 더빙 재생</button>
+          </div>
+          <p class="hint" id="dub-hint">아직 등록되지 않음</p>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- 하단 바 -->
+  <footer class="bottombar">
+    <div class="bottom-info">
+      <span class="muted">효과음 <strong id="footer-total">0</strong>개 · 완료 <strong id="footer-done">0</strong>개 · 미등록 <strong id="footer-missing">0</strong>개</span>
+    </div>
+    <button id="export-btn" class="btn primary" disabled>내보내기 (.mcpack) — 5단계에서 활성화</button>
+  </footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
